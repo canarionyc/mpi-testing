@@ -1,0 +1,29 @@
+Master (Rank 0) on Dormitorio: Scattering 24 items to 24 workers...
+
+--- RESULTS COLLECTED BY MASTER ---
+Rank 00 | PID  29432 | Processed item 00 -> 000
+Rank 01 | PID  26208 | Processed item 01 -> 001
+Rank 02 | PID   9016 | Processed item 02 -> 004
+Rank 03 | PID  31272 | Processed item 03 -> 009
+Rank 04 | PID   8408 | Processed item 04 -> 016
+Rank 05 | PID  36076 | Processed item 05 -> 025
+Rank 06 | PID  36816 | Processed item 06 -> 036
+Rank 07 | PID  20336 | Processed item 07 -> 049
+Rank 08 | PID  19856 | Processed item 08 -> 064
+Rank 09 | PID  12032 | Processed item 09 -> 081
+Rank 10 | PID  12116 | Processed item 10 -> 100
+Rank 11 | PID  37844 | Processed item 11 -> 121
+Rank 12 | PID  18864 | Processed item 12 -> 144
+Rank 13 | PID   6588 | Processed item 13 -> 169
+Rank 14 | PID  19804 | Processed item 14 -> 196
+Rank 15 | PID  35800 | Processed item 15 -> 225
+Rank 16 | PID  20164 | Processed item 16 -> 256
+Rank 17 | PID  37092 | Processed item 17 -> 289
+Rank 18 | PID   3536 | Processed item 18 -> 324
+Rank 19 | PID  10384 | Processed item 19 -> 361
+Rank 20 | PID   7556 | Processed item 20 -> 400
+Rank 21 | PID   1540 | Processed item 21 -> 441
+Rank 22 | PID  25336 | Processed item 22 -> 484
+Rank 23 | PID  16960 | Processed item 23 -> 529
+----------------------------------------
+Done.

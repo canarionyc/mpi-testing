@@ -1,0 +1,118 @@
+Hello! I am process 62 of 64. Running on Dormitorio (OS PID: 38560)
+Hello! I am process 61 of 64. Running on Dormitorio (OS PID: 23688)
+Hello! I am process 59 of 64. Running on Dormitorio (OS PID: 17660)
+Hello! I am process 54 of 64. Running on Dormitorio (OS PID: 14396)
+Hello! I am process 58 of 64. Running on Dormitorio (OS PID: 7428)
+Hello! I am process 53 of 64. Running on Dormitorio (OS PID: 7784)
+Hello! I am process 63 of 64. Running on Dormitorio (OS PID: 19580)
+Hello! I am process 60 of 64. Running on Dormitorio (OS PID: 28676)
+Hello! I am process 57 of 64. Running on Dormitorio (OS PID: 3308)
+Hello! I am process 55 of 64. Running on Dormitorio (OS PID: 21224)
+Hello! I am process 48 of 64. Running on Dormitorio (OS PID: 37312)
+Hello! I am process 56 of 64. Running on Dormitorio (OS PID: 13616)
+Hello! I am process 47 of 64. Running on Dormitorio (OS PID: 34712)
+Hello! I am process 52 of 64. Running on Dormitorio (OS PID: 28496)
+Hello! I am process 49 of 64. Running on Dormitorio (OS PID: 38184)
+Hello! I am process 45 of 64. Running on Dormitorio (OS PID: 18516)
+Hello! I am process 44 of 64. Running on Dormitorio (OS PID: 18928)
+Hello! I am process 50 of 64. Running on Dormitorio (OS PID: 10028)
+Hello! I am process 51 of 64. Running on Dormitorio (OS PID: 36324)
+Hello! I am process 46 of 64. Running on Dormitorio (OS PID: 15968)
+Hello! I am process 43 of 64. Running on Dormitorio (OS PID: 25684)
+Hello! I am process 42 of 64. Running on Dormitorio (OS PID: 26400)
+Hello! I am process 8 of 64. Running on Dormitorio (OS PID: 5356)
+Hello! I am process 6 of 64. Running on Dormitorio (OS PID: 33216)
+Hello! I am process 41 of 64. Running on Dormitorio (OS PID: 37944)
+Hello! I am process 39 of 64. Running on Dormitorio (OS PID: 23440)
+Hello! I am process 40 of 64. Running on Dormitorio (OS PID: 38280)
+Hello! I am process 38 of 64. Running on Dormitorio (OS PID: 24096)
+Hello! I am process 36 of 64. Running on Dormitorio (OS PID: 35336)
+Hello! I am process 30 of 64. Running on Dormitorio (OS PID: 28720)
+Hello! I am process 37 of 64. Running on Dormitorio (OS PID: 23976)
+Hello! I am process 35 of 64. Running on Dormitorio (OS PID: 32836)
+Hello! I am process 27 of 64. Running on Dormitorio (OS PID: 13000)
+Hello! I am process 24 of 64. Running on Dormitorio (OS PID: 25076)
+Hello! I am process 29 of 64. Running on Dormitorio (OS PID: 1272)
+Hello! I am process 25 of 64. Running on Dormitorio (OS PID: 19604)
+Hello! I am process 28 of 64. Running on Dormitorio (OS PID: 16444)
+Hello! I am process 22 of 64. Running on Dormitorio (OS PID: 25324)
+Hello! I am process 23 of 64. Running on Dormitorio (OS PID: 33364)
+Hello! I am process 20 of 64. Running on Dormitorio (OS PID: 9168)
+
+Hello! I am process 19 of 64. Running on Dormitorio (OS PID: 26280)
+
+
+
+Hello! I am process 12 of 64. Running on Dormitorio (OS PID: 32644)
+Hello! I am process 16 of 64. Running on Dormitorio (OS PID: 37696)
+Hello! I am process 14 of 64. Running on Dormitorio (OS PID: 11920)
+
+
+
+Hello! I am process 13 of 64. Running on Dormitorio (OS PID: 7188)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Hello! I am process 18 of 64. Running on Dormitorio (OS PID: 22152)
+
+
+
+
+
+
+Hello! I am process 21 of 64. Running on Dormitorio (OS PID: 20520)
+
+
+
+
+
+
+
+
+
+Hello! I am process 10 of 64. Running on Dormitorio (OS PID: 37076)
+
+
+
+
+Hello! I am process 11 of 64. Running on Dormitorio (OS PID: 14512)
+Hello! I am process 9 of 64. Running on Dormitorio (OS PID: 37212)
+Hello! I am process 7 of 64. Running on Dormitorio (OS PID: 23080)
+
+
+
+Hello! I am process 3 of 64. Running on Dormitorio (OS PID: 34284)
+Hello! I am process 2 of 64. Running on Dormitorio (OS PID: 28628)
+Hello! I am process 1 of 64. Running on Dormitorio (OS PID: 25616)
+Hello! I am process 5 of 64. Running on Dormitorio (OS PID: 18884)
+Hello! I am process 0 of 64. Running on Dormitorio (OS PID: 28560)
+Hello! I am process 26 of 64. Running on Dormitorio (OS PID: 32588)
+Hello! I am process 4 of 64. Running on Dormitorio (OS PID: 11064)
+Hello! I am process 31 of 64. Running on Dormitorio (OS PID: 14764)
+
+
+Hello! I am process 32 of 64. Running on Dormitorio (OS PID: 14772)
+Hello! I am process 34 of 64. Running on Dormitorio (OS PID: 14400)
+Hello! I am process 15 of 64. Running on Dormitorio (OS PID: 23176)
+Hello! I am process 17 of 64. Running on Dormitorio (OS PID: 37656)
+
+
+
+Hello! I am process 33 of 64. Running on Dormitorio (OS PID: 14684)
+
+
+------------------------------
+Master process: All workers have reported in.

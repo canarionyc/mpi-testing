@@ -1,0 +1,544 @@
+Launches an application on multiple hosts.
+
+Usage:
+
+    mpiexec [options] executable [args] [ : [options] exe [args] : ... ]
+    mpiexec -configfile <file name>
+
+All options:
+
+-configfile <file_name>
+ Read mpiexec command line from <file_name>.
+ The lines of filename are command line sections of the form:
+    [options] executable [arguments]
+ The command may span multiple lines by terminating a line with '\'.
+ Comment lines begin with '#', and empty lines are ignored.
+
+-optionfile <file_name>
+ Read mpiexec command options from <file_name>.
+ The lines of <file_name> are command options of the form:
+    [option 1] [option 2] ... [option n]
+ The options may span multiple lines by terminating a line with '\'.
+ Comment lines begin with '#' and empty lines are ignored.
+ Additional options may be used as part of the command line.
+
+-n <num_processes>
+-np <num_processes>
+ Launch the specified number of processes.
+
+-n *
+-np *
+ Launch one process on each available core. The absence of the -n option is
+ equivalent to -n *.
+
+-machinefile <file_name>
+ Read the list of hosts from <file_name> on which to run the application.
+ The format is one host per line, optionally followed by the number of cores.
+ Comments are from '#' to end of line, and empty lines are ignored.
+ The -n * option uses the sum of cores in the file.
+
+-host <host_name>
+ Launch the application on <host_name>.
+ The -n * option uses 1 core.
+
+-hosts n host1 [m1][,mask[:group]] host2 [m2] ... hostn [mn]
+ Launch the application on n hosts with m(i) processes on host(i).
+ The number of processes on each host is optional, and defaults to 1.
+ The total number of processes is the sum of m1 + ... + mn.
+ For each process count, an optional list of affinity masks can be specified
+ that will assign the process to run on specific cores.  The group can be 
+ specified for systems that support > 64 logical cores.
+
+-c <num_processes>
+-cores <num_processes>
+ Set hosts to <num_processes> cores each. This option overrides the cores count
+ specified for each host by the -hosts or the -machinefile options in all sections.
+
+-a
+-affinity
+ Set the affinity mask to a single core for each of the launched processes,
+ spreading them as far as possible throughout the available cores. This is the
+ equivalent of using the "-affinity_layout spr:L" option.
+
+-al <algo>[:<target>]
+-al <algo>[:<stride>:<target>]
+-affinity_layout <algo>[:<target>] 
+-affinity_layout <algo>[:<stride>:<target>]
+ Set the algorithm used to distribute launched processes to the compute cores,
+ and optionally specify the stride and the affinity target. The process
+ affinity is set to the specified target. Setting the stride in addition to
+ the target provides finer granularity (for example, "spr:P:L" will spread
+ processes across physical cores, and will bind each process to a single
+ logical core). If no stride is specified, it is assumed to be the same as the
+ target (for example, "seq:p" is the same as "seq:p:p"). Specifying affinity
+ with this option overrides any setting for the MPIEXEC_AFFINITY environment
+ variable.
+
+ The following table lists the values for the <algo> parameter:
+  Value      Description
+  --------   -----------------------------------------------------------------
+  0          No affinity (overrides any setting for MPIEXEC_AFFINITY).
+  1 or spr   Spread: Distribute the processes as far as possible. (Default)
+  2 or seq   Sequential: Distribute the processes sequentially.
+  3 or bal   Balanced: Distribute the processes over the available NUMA nodes.
+
+ The following table lists the values for the <target> and <stride> parameters:
+  Value      Description
+  --------   -----------------------------------------------------------------
+  l or L     Assign each process to a logical core. (Default)
+  p or P     Assign each process to a physical core.
+  n or N     Assign each process to a NUMA node.
+
+-aa
+-affinity_auto
+ affinity_auto complements affinity_layout's behavior. It targets the
+ case where multiple jobs are running on the same node. When it is set, mpiexec
+    - Reads in the affinity settings which are published by other jobs running
+    on the same node, and determines the cores that are in use.
+    - Runs the specified MPIEXEC_AFFINITY algorithm avoiding the cores that are
+    in use, and calculates the affinity setting for this job.
+    - Publishes the calculated affinity settings so that upcoming jobs can avoid
+    the cores that are in use.
+ This way, multiple jobs on the same node can use the cores in a mutually exclusive
+ manner.
+
+-dir <working_directory>
+-wdir <working_directory>
+ Set the working directory for the launched application. The directory may be
+ a local or remote path and may include environment variables to be expanded at
+ the target host. The maximum accepted length of the path is 260 characters.
+
+-env <env_var_name> <env_var_value>
+ Set an environment variable for the launched application.
+
+-genvlist <env_var_name1>[,env2,env3,...]
+ Pass the values of the specified environment variables to the launched
+ application. The list is a comma separated list of environment variables.
+
+-exitcodes
+ Print the processes exit codes at the end of the run.
+
+-priority {0-4}
+ Set the process startup priority class.
+ The priority values are: 0=idle, 1=below, 2=normal, 3=above, 4=high.
+ the default is -priority normal.
+
+-p <port>
+-port <port>
+ Specify the port that smpd is listening on.
+
+-path <path1>[;<path2>...]
+ Search for the application on the specified path on the target host.
+ To specify multiple paths, separate paths with a semicolon ';'.
+ Does not replace or append the PATH environment variable.
+
+-timeout <seconds>
+ Set the timeout for the job.
+
+-job <string>
+ Associate the application with a job created by the Windows HPC Server.
+
+-l
+-lines
+ Prefix the output with the process rank.
+
+-d [level]
+-debug [level]
+ Print debug output to stderr. Level is: 0=none, 1=error, 2=debug 3=both.
+ When level is not specified '2=debug' is used.
+
+-logFile <log file>
+ Redirect logs to the given file.
+
+-genv, -gpath, -gdir, -gwdir, -ghost, -gmachinefile
+ These options are the global version of the corresponding option affecting all
+ sections of the command line.
+
+-pwd <string>
+Authenticate the user with the provided password. This option is only valid when
+MS-MPI Launch Service is being used.
+
+-saveCreds
+Notify the launch service to save credentials. This option is only valid when -pwd
+is provided.
+After a successful invocation of saveCreds, it is not necessary to provide
+the password with -pwd unless the password is changed.
+
+-unicode
+Switch mpiexec output to unicode stream. This only affects the output of mpiexec.
+Unicode path and executables are supported with or without this option.
+
+-?
+-help
+ Display a list of common options for mpiexec command line.
+
+-??
+-help2
+ Display this help message.
+
+-???
+-help3
+ List environment variables.
+
+
+Examples:
+
+ Run four pi.exe processes on the local host with four cores:
+    mpiexec pi.exe
+    mpiexec -n * pi
+
+ Run one master process and three worker processes on the local host with four
+ cores:
+    mpiexec -n 1 master : worker
+
+ Run one master process and 31 worker processes on the hosts listed in the
+ hosts.txt file (which lists four hosts with 8 cores each):
+    mpiexec -gmachinefile hosts.txt -n 1 master : worker
+MPIEXEC environment variables:
+These environment variables are equivalent to the command line options and take
+effect only if the equivalent command line option is not specified. These
+environment variables should be set before mpiexec is launched.
+
+Environment variables with numerical values will use the closer of the
+specified maximum or minimum allowed value for that environment variable if the
+specified value is out of range.
+
+MPIEXEC_AFFINITY=[<algo>[:<target>]] or [<algo>[:<stride>:<target>]]
+ Set the algorithm used to distribute launched processes to the compute cores,
+ and optionally specify the stride and the affinity target. The process
+ affinity is set to the specified target. Setting the stride in addition to
+ the target provides finer granularity (for example, "spr:p:l" will spread
+ processes across physical cores, and will bind each process to a single
+ logical core). If no stride is specified, it is assumed to be the same as the
+ target (for example, "seq:p" is the same as "seq:p:p"). Specifying affinity
+ with the -affinity or -affinity_layout options overrides any setting on this
+ environment variable.
+  
+ The following table lists the values for the <algo> parameter:
+  Value      Description
+  --------   -----------------------------------------------------------------
+  0          No affinity (overrides any setting for MPIEXEC_AFFINITY).
+  1 or spr   Spread: Distribute the processes as far as possible.
+  2 or seq   Sequential: Distribute the processes sequentially.
+  3 or bal   Balanced: Distribute the processes over the available NUMA nodes.
+
+ The following table lists the values for the <target> and <stride> parameters:
+  Value      Description
+  --------   -----------------------------------------------------------------
+  l or L     Assign each process to a logical core. (Default)
+  p or P     Assign each process to a physical core.
+  n or N     Assign each process to a NUMA node.
+
+MPIEXEC_AFFINITY_AUTO=[0|1]
+ MPIEXEC_AFFINITY_AUTO complements MPIEXEC_AFFINITY's behavior. It targets the
+ case where multiple jobs are running on the same node. When it is set, mpiexec
+    - Reads in the affinity settings which are published by other jobs running
+    on the same node, and determines the cores that are in use.
+    - Runs the specified MPIEXEC_AFFINITY algorithm avoiding the cores that are
+    in use, and calculates the affinity setting for this job.
+    - Publishes the calculated affinity settings so that upcoming jobs can avoid
+    the cores that are in use.
+ This way, multiple jobs on the same node can use the cores in a mutually exclusive
+ manner.
+
+MPIEXEC_TIMEOUT=seconds
+ Set the timeout for the job.
+
+MPIEXEC_CONNECT_RETRIES
+ Set the number of retries for connection failures for mpiexec and smpd.
+ The default value is 12.
+
+MPIEXEC_CONNECT_RETRY_INTERVAL
+ Set the number of seconds to wait before retrying a failed connection.
+ The default value is 5.
+
+MPIEXEC_DISABLE_KERB=[0|1|2]
+ When set to 1, MS-MPI process management (mpiexec and smpd) will not use Kerberos.
+ When set to 2, MS-MPI process management will use NTLM.
+
+MPICH environment variables:
+The MPICH environment variables are set using the -env, -genv or -genvlist
+command line options. These variables are visible to the launched application
+and are affecting its execution.
+
+MPICH_NETMASK=address/subnet
+ When set, limits the Sockets and Network Direct interconnects to use only
+ connections that match the network mask. For example, the following value will
+ use only networks that match 10.0.0.x.: 
+    -env MPICH_NETMASK 10.0.0.5/255.255.255.0
+         or
+    -env MPICH_NETMASK 10.0.0.5/24
+
+MPICH_SOCKET_BUFFER_SIZE=size (bytes)
+ Set the Sockets send and receive buffer sizes in bytes (SO_SNDBUF and
+ SO_RCVBUF). The default is 32768.
+
+MPICH_SOCKET_RBUFFER_SIZE=size (bytes)
+ Set the Sockets receive buffer size in bytes (SO_RCVBUF).
+ Overrides any values specified by MPICH_SOCKET_BUFFER_SIZE.
+ The default is 32768.
+
+MPICH_SOCKET_SBUFFER_SIZE=size (bytes)
+ Set the Sockets send buffer size in bytes (SO_SNDBUF).
+ Overrides any value specified by MPICH_SOCKET_BUFFER_SIZE.
+ The default is 32768.
+
+MPICH_PORT_RANGE=min,max
+ **Deprecated** see MSMPI_PORT_RANGE.
+
+MPICH_DISABLE_ND
+ **Deprecated** see MSMPI_DISABLE_ND.
+
+MPICH_DISABLE_SHM
+ **Deprecated** See MSMPI_DISABLE_SHM.
+
+MPICH_DISABLE_SOCK=[0|1]
+ **Deprecated** See MSMPI_DISABLE_SOCK.
+
+MPICH_PROGRESS_SPIN_LIMIT
+ **Deprecated** See MSMPI_PROGRESS_SPIN_LIMIT.
+
+MPICH_SHM_EAGER_LIMIT
+ **Deprecated** See MSMPI_SHM_EAGER_LIMIT.
+
+MPICH_SOCK_EAGER_LIMIT
+ **Deprecated** See MSMPI_SOCK_EAGER_LIMIT.
+
+MPICH_ND_EAGER_LIMIT
+ **Deprecated** See MSMPI_ND_EAGER_LIMIT.
+
+MPICH_ND_ENABLE_FALLBACK
+ **Deprecated** See MSMPI_ND_ENABLE_FALLBACK.
+
+MPICH_ND_ZCOPY_THRESHOLD
+ **Deprecated** See MSMPI_ND_ZCOPY_THRESHOLD.
+
+MPICH_ND_MR_CACHE_SIZE
+ **Deprecated** See MSMPI_ND_MR_CACHE_SIZE.
+
+MPICH_CONNECT_RETRIES
+ **Deprecated** See MSMPI_CONNECT_RETRIES.
+
+MPICH_INIT_BREAK
+ **Deprecated** See MSMPI_INIT_BREAK.
+
+MPICH_CONNECTIVITY_TABLE
+ **Deprecated** See MSMPI_CONNECTIVITY_TABLE.
+
+MSMPI environment variables:
+The MSMPI environment variables are set using the -env, -genv or -genvlist
+command line options. These variables are visible to the launched application
+and affect its execution.
+
+MSMPI_PORT_RANGE=min,max
+ Set the Sockets listener port range.
+
+MSMPI_ND_PORT_RANGE=min,max
+ Set the Network Direct listener port range.
+
+MSMPI_DISABLE_ND=[0|1]
+ When set to 1, disables the use of the Network Direct interconnect.
+
+MSMPI_DISABLE_SHM=[0|1]
+ When set to 1, disables the use of the Shared Memory interconnect
+
+MSMPI_DISABLE_SOCK=[0|1]
+ When set to 1, disables the use of the Sockets interconnect.
+
+MSMPI_PROGRESS_SPIN_LIMIT=number
+ Set the progress engine fixed spin count limit (1 - 2G).
+ The default of 0 uses an adaptive spin count limit.
+ For oversubscribed cores use a low value fixed spin limit (e.g., 16)
+
+MSMPI_SHM_EAGER_LIMIT=size (bytes)
+ Set the message size above which to use the rendezvous protocol for shared
+ memory communication. The default is 128000 (1500 - 2G).
+
+MSMPI_SOCK_EAGER_LIMIT=size (bytes)
+ Set the message size above which to use the rendezvous protocol for sockets
+ communication. The default is 128000 (1500 - 2G).
+
+MSMPI_ND_EAGER_LIMIT=size (bytes)
+ Set the message size above which to use the rendezvous protocol for
+ Network Direct communication. The default is 128000 (1500 - 2G).
+
+MSMPI_ND_ENABLE_FALLBACK=[0|1]
+ When set to 1, enables the use of the sockets interconnect if the Network
+ Direct interconnect is enabled but connection over Network Direct fails.
+
+MSMPI_ND_ZCOPY_THRESHOLD=size (bytes)
+ Set the message size above which to perform zcopy transfers.
+ The default value of -1 disables zcopy transfers.
+ The value 0 uses the threshold indicated by the Network Direct provider.
+
+MSMPI_ND_MR_CACHE_SIZE=size (MB)
+ Set the size in megabytes of the Network Direct memory registration cache.
+ The default is half of physical memory divided by the number of cores.
+
+MSMPI_ND_SENDQ_DEPTH=number
+ Set the maximum number of sends that can be outstanding on a Network
+ Direct QueuePair, from 1 to 128, rounded up to the nearest power of two
+ (default 16).  Applies only to Network Direct v2.
+
+MSMPI_ND_RECVQ_DEPTH=number
+ Set the maximum number of receives that can be outstanding on a Network
+ Direct QueuePair, from 2 to 128, rounded up to the nearest power of two
+ (default 128).  Applies only to Network Direct v2.
+
+MSMPI_CONNECT_RETRIES=n
+ Set the number of times to retry Network Direct or Socket connection.
+ The default is 5.
+
+MSMPI_INIT_BREAK=[preinit|all|*|<range>]
+ When set, the application debug breaks at MPI initialization.
+ preinit - break before MPI is initialized on all ranks.
+ all     - break after MPI is initialized on all ranks.
+ *       - break after MPI is initialized on all ranks.
+ <range> - break after MPI is initialized on ranks specified in <range>.
+ The rank range is in the form a,c-e; where a c and e are decimal integers.
+
+MSMPI_CONNECTIVITY_TABLE=[0|1]
+ When set to 1, displays information about the communication channels used.
+
+MSMPI_SOCK_COMPRESSION_THRESHOLD=n
+ When set, the MPI library attempts to compress all messages communicated using
+ the sockets channel that are larger, in bytes, than the specified threshold
+ (threshold values that are below the minimum will be rounded up to the minimum
+ threshold of 512).
+
+MSMPI_HA_COLLECTIVE=[all|<collective>]
+ Specifies which hierarchy-aware collective algorithms to use. These algorithms
+ rely on the hierarchy of rank interconnects to achive better performance.
+ The default is to enable all available HA algorithms.
+ off          - disable all hierarchy aware algorithms
+ all          - enable hierarchy awareness for Bcast, Barrier, Reduce,
+                and Allreduce operations.
+ <collective> - enable hierarchy awareness for one or more of Bcast,
+                Barrier, Reduce, and Allreduce.
+ The collectives are specified in the form a[,b]*; where a, b are one of Bcast,
+ Barrier, Reduce, or Allreduce.  Any combination of operations may be
+ specified.
+
+MSMPI_TUNE_COLLECTIVE=[all|<collective>]
+ When set, the MPI library runs a series of trials to determine what data size
+ to use for various algorithms that make up a collective operation.
+ all          - tune all collective operations that have multiple algorithms.
+ <collective> - tune specified collective operations to optimize performance.
+ The collectives are specified in the form of a[,b]* where a, b are one of
+ Bcast, Reduce, Allreduce, Gather, Allgather, Reducescatter, and Alltoall. Any
+ combination of operations may be specified.
+
+MSMPI_TUNE_PRINT_SETTINGS=[optionfile|cluscfg|mpiexec]
+ When set in concert with MSMPI_TUNE_COLLECTIVE, the MPI library produces
+ the values that are determined to be optimal for selecting the available
+ collective algorithms.
+ optionfile - print the values determined for optimal performance in
+              <var> <value> format, one on each line. The resulting file can be
+              used with the -optionfile argument.
+ cluscfg    - print the values determined for optimal performance in a script
+              format that will set the environment via cluscfg.
+ mpiexec    - print the values determined for optimal performance in a block of
+              -env flags that can be passed to mpiexec.
+
+MSMPI_TUNE_SETTINGS_FILE=<file name>
+ When used in concert with MSMPI_TUNE_COLLECTIVE writes the output of tuning to
+ the specified file. The default is to write the output on the console. The
+ output is always written by rank 0.
+
+MSMPI_TUNE_TIME_LIMIT=n
+ When set in concert with MSMPI_TUNE_COLLECTIVE, changes the default limit
+ used, in seconds, for running the trials to optimize the collective
+ operations. This time limit is a suggestion to the MPI library and does not
+ represent a hard limit. Every collective that is tuned is run a minimum of
+ five times for each data size. The default time limit is 60 seconds.
+
+MSMPI_TUNE_ITERATION_LIMIT=n
+ When set in concert with MSMPI_TUNE_COLLECTIVE, changes the default maximum
+ number of trials for each data size and algorithm. The default iteration limit
+ is 10000. The minimum value is five (5).
+
+MSMPI_TUNE_SIZE_LIMIT=n
+ When set in concert with MSMPI_TUNE_COLLECTIVE, changes the default maximum
+ data size in bytes, to attempt for time trials of collective algorithms. Every
+ data size that is a power of two that is less than the size limit is tested.
+ The default size limit is 16777216. The minimum value is one (1).
+
+MSMPI_TUNE_VERBOSE=[0|1|2]
+ When set in concert with MSMPI_TUNE_COLLECTIVE, the MPI library produces
+ verbose output while running the trials to optimize the collective operations.
+ Verbose output is off by default.  All output is written to the console by
+ rank 0.
+ 0 - verbose output is turned off.
+ 1 - print data tables.
+ 2 - debug output.
+
+MSMPI_PRECONNECT=[all|*|<range>]
+ When set, the MPI library attempts to establish connections between processes.
+ all     - all processes will be fully connected after MPI is initialized.
+ *       - all processes will be fully connected after MPI is initialized.
+ <range> - each process in <range> will be connected to all other processes
+           after MPI is initialized.
+ The rank range is in the form a,c-e; where a c and e are decimal integers.
+
+MSMPI_DUMP_MODE=[0|1|2|3|4]
+ When set, the MPI library generates dump files of processes when MPI errors
+ are encountered.
+ 0 - No dump files are generated when MPI errors are encountered.
+ 1 - Processes that encounter MPI errors generate a minidump.
+ 2 - All processes in the job generate a minidump when any process terminates
+     due to an MPI error.
+ 3 - Processes that encounter an MPI error generate a full memory dump.
+ 4 - All processes in the job generate a full memory dump when any process
+     terminates due to an MPI error.
+ A process that encounters multiple errors will overwrite the dump file, and
+ only the state at the time of the last error is recorded.
+
+MSMPI_DUMP_PATH=<path>
+ When set in conjunction with MSMPI_DUMP_MODE, sets the minidump path. Assuming
+ rank is the process' rank in MPI_COMM_WORLD, the dump files are stored at the
+ provided path (or the default path of %USERPROFILE% if the environment
+ variable is unset) with the following names: mpi_dump_<rank>.dmp. When used in
+ Windows HPC Server environment, jobid.taskid.taskinstanceid is added before
+ the rank.
+
+MSMPI_JOB_CONTEXT=<string>
+ When MSMPI is used in a managed setting outside of the Microsoft HPC product,
+ the node manager entity may need to authorize the launch of the MPI job on the
+ requested set of resources.  The MSMPI_JOB_CONTEXT is a string that is passed
+ to the node manager entity as part of start up that can be used to identify
+ this instance of MpiExec.exe.
+
+MSMPI_PRINT_ENVIRONMENT_BLOCK=[0|1]
+ When set to 1 each MPI process will write the contents of its environment
+ block to the standard output stream or the file specified using the
+ MSMPI_PRINT_ENVIRONMENT_BLOCK_FILE environment variable.
+
+MSMPI_PRINT_ENVIRONMENT_BLOCK_FILE=prefix
+ When the MSMPI_PRINT_ENVIRONMENT_BLOCK option is used, this optional
+ environment variable causes the environment block contents to be written to a
+ file instead of the console. The file name is the specified prefix with the
+ PID appended as: prefix_<pid>.txt, where <pid> is replaced with the process
+ identifier assigned by the operating system. The file is written to the
+ current working directory of the process unless the prefix contains a path or
+ an environment variable that expands to a path.
+
+PMI environment variables:
+The pmi environment variables are set by smpd to the launched application.
+
+PMI_APPNUM=appnum
+ The application number on mpiexec command line, zero based.
+ (the applications on mpiexec are ':' separated)
+
+PMI_RANK=rank
+ The rank of that process in the MPI world.
+
+PMI_SIZE=size
+ The size of the MPI world
+
+PMI_SMPD_KEY=n
+ The smpd local id of the launched process.
+
+PMI_SPAWN=[0|1]
+ The value 1 indicates the application was spawned by another MPI application
+PMI_PARENT_PORT_NAME=<string>
+ The name of the port opened by the parent processes for spawned processes to connect to
